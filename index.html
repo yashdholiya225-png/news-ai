@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NewsAI Voice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+}
+header {
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.news-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+.news-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.news-content {
+    padding: 15px;
+}
+.news-content h3 {
+    margin: 0 0 10px;
+}
+.btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+.btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.read {
+    background: #2563eb;
+    color: white;
+}
+.voice {
+    background: #10b981;
+    color: white;
+}
+.ai-summary {
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+.ai-summary button {
+    margin-top: 10px;
+    background: rgba(255,255,255,.25);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🗞️ NewsAI Voice</h1>
+    <p>Listen your news like a podcast</p>
+</header>
+
+<div class="container">
+
+    <!-- AI SUMMARY -->
+    <div class="ai-summary">
+        <h3>🤖 AI Daily Summary</h3>
+        <p id="aiText">
+            Today AI and technology sectors show strong growth. Medical AI breakthroughs
+            and ethical discussions dominate global headlines.
+        </p>
+        <button onclick="speakText(document.getElementById('aiText').innerText)">
+            🔊 Listen Summary
+        </button>
+    </div>
+
+    <!-- NEWS -->
+    <div class="news-grid" id="newsGrid"></div>
+
+</div>
+
+<script>
+const newsData = [
+{
+    title: "AI Achieves Major Healthcare Breakthrough",
+    summary: "A new AI model can detect diseases earlier than doctors.",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f",
+},
+{
+    title: "Stock Market Reacts to AI Regulations",
+    summary: "Global markets show mixed response after AI policy talks.",
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3",
+},
+{
+    title: "AI Used in Sports Injury Prevention",
+    summary: "Teams adopt AI analytics to protect athletes.",
+    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211",
+}
+];
+
+// TEXT TO SPEECH
+function speakText(text) {
+    if (!window.speechSynthesis) {
+        alert("Voice not supported");
+        return;
+    }
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US"; // change to hi-IN for Hindi
+    speech.rate = 1;
+    window.speechSynthesis.speak(speech);
+}
+
+// LOAD NEWS
+const grid = document.getElementById("newsGrid");
+
+newsData.forEach(news => {
+    grid.innerHTML += `
+        <div class="news-card">
+            <img src="${news.image}">
+            <div class="news-content">
+                <h3>${news.title}</h3>
+                <p>${news.summary}</p>
+                <div class="btns">
+                    <button class="btn read"
+                        onclick="alert('${news.title}\\n\\n${news.summary}')">
+                        📖 Read
+                    </button>
+                    <button class="btn voice"
+                        onclick="speakText('${news.title}. ${news.summary}')">
+                        🔊 Listen
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
